@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prateleira · Controle de estoque</title>
+  <meta name="description" content="Controle de produtos para mercados: estoque, validade, promoções anti-desperdício e previsão de reposição.">
+  <link rel="icon" href="/static/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo__conteudo">
+      <a class="marca" href="#painel" aria-label="Prateleira — ir para o painel">
+        <img src="/static/img/logo.svg" alt="" width="40" height="40">
+        <span class="marca__texto">
+          <strong>Prateleira</strong>
+          <small>Estoque fresco, zero desperdício</small>
+        </span>
+      </a>
+      <nav class="abas" aria-label="Seções">
+        <a href="#painel" data-aba="painel">Painel</a>
+        <a href="#produtos" data-aba="produtos">Produtos</a>
+        <a href="#promocoes" data-aba="promocoes">Promoções</a>
+        <a href="#reposicao" data-aba="reposicao">Reposição</a>
+        <a href="#categorias" data-aba="categorias">Categorias</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteudo">
+    <!-- ============================== PAINEL ============================== -->
+    <section id="secao-painel" class="secao" hidden>
+      <div class="cabecalho">
+        <div>
+          <p class="sobretitulo" id="data-hoje"></p>
+          <h1>Painel do dia</h1>
+        </div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="grade-2">
+        <article class="cartao">
+          <h2>Vencendo primeiro</h2>
+          <ul class="lista" id="lista-vencendo"></ul>
+        </article>
+        <article class="cartao">
+          <h2>Repor agora</h2>
+          <ul class="lista" id="lista-repor"></ul>
+        </article>
+      </div>
+      <article class="cartao">
+        <h2>Valor em estoque por categoria</h2>
+        <div class="barras" id="barras-categoria"></div>
+      </article>
+    </section>
+
+    <!-- ============================= PRODUTOS ============================= -->
+    <section id="secao-produtos" class="secao" hidden>
+      <div class="cabecalho">
+        <div>
+          <p class="sobretitulo">Cadastro</p>
+          <h1>Produtos</h1>
+        </div>
+        <button class="botao botao--primario" id="novo-produto" type="button">+ Novo produto</button>
+      </div>
+      <form class="filtros" id="filtros" role="search">
+        <label class="campo campo--busca">
+          <span class="visualmente-oculto">Buscar</span>
+          <input type="search" name="busca" placeholder="Buscar por nome ou código de barras" maxlength="100">
+        </label>
+        <label class="campo">
+          <span class="visualmente-oculto">Categoria</span>
+          <select name="categoria_id" id="filtro-categoria"><option value="">Todas as categorias</option></select>
+        </label>
+        <label class="campo">
+          <span class="visualmente-oculto">Status</span>
+          <select name="status">
+            <option value="">Todos os status</option>
+            <option value="ok">Em dia</option>
+            <option value="atencao">Atenção</option>
+            <option value="critico">Crítico</option>
+            <option value="vencido">Vencido</option>
+          </select>
+        </label>
+      </form>
+      <div class="tabela-rolagem">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th>Produto</th><th>Categoria</th><th class="num">Preço</th>
+              <th class="num">Estoque</th><th>Validade</th><th class="acoes-col"><span class="visualmente-oculto">Ações</span></th>
+            </tr>
+          </thead>
+          <tbody id="tabela-produtos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================ PROMOÇÕES ============================ -->
+    <section id="secao-promocoes" class="secao" hidden>
+      <div class="cabecalho">
+        <div>
+          <p class="sobretitulo">Anti-desperdício</p>
+          <h1>Promoções sugeridas</h1>
+          <p class="apoio">Quanto mais perto do vencimento, maior o desconto: 7 dias → 15%, 3 dias → 30%, 1 dia → 50%.</p>
+        </div>
+      </div>
+      <div class="etiquetas" id="grade-promocoes"></div>
+    </section>
+
+    <!-- ============================ REPOSIÇÃO ============================ -->
+    <section id="secao-reposicao" class="secao" hidden>
+      <div class="cabecalho">
+        <div>
+          <p class="sobretitulo">Previsão</p>
+          <h1>Reposição de estoque</h1>
+          <p class="apoio">Calculada pelas vendas dos últimos 30 dias. Alerta quando o estoque dura 7 dias ou menos, ou está abaixo do mínimo.</p>
+        </div>
+        <label class="interruptor">
+          <input type="checkbox" id="apenas-alertas" checked>
+          <span>Só o que precisa repor</span>
+        </label>
+      </div>
+      <div class="tabela-rolagem">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th>Produto</th><th class="num">Estoque</th><th class="num">Vende/dia</th>
+              <th>Acaba em</th><th class="num">Comprar</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-reposicao"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================ CATEGORIAS ============================ -->
+    <section id="secao-categorias" class="secao" hidden>
+      <div class="cabecalho">
+        <div>
+          <p class="sobretitulo">Organização</p>
+          <h1>Categorias</h1>
+        </div>
+      </div>
+      <form class="cartao form-linha" id="form-categoria">
+        <label class="campo">
+          <span>Nova categoria</span>
+          <input name="nome" required minlength="2" maxlength="50" placeholder="Ex.: Hortifruti">
+        </label>
+        <button class="botao botao--primario" type="submit">Adicionar</button>
+      </form>
+      <ul class="lista-categorias" id="lista-categorias"></ul>
+    </section>
+  </main>
+
+  <!-- ========================= DIÁLOGO: PRODUTO ========================= -->
+  <dialog class="dialogo" id="dialogo-produto" aria-labelledby="titulo-produto">
+    <form method="dialog" id="form-produto" novalidate>
+      <header class="dialogo__topo">
+        <h2 id="titulo-produto">Novo produto</h2>
+        <button class="botao-icone" value="cancelar" type="submit" aria-label="Fechar">×</button>
+      </header>
+      <div class="dialogo__corpo grade-form">
+        <label class="campo campo--largo"><span>Nome</span>
+          <input name="nome" required minlength="2" maxlength="100"></label>
+        <label class="campo"><span>Código de barras (EAN-13)</span>
+          <input name="codigo_barras" required inputmode="numeric" pattern="\d{13}" maxlength="13" placeholder="13 dígitos"></label>
+        <label class="campo"><span>Categoria</span>
+          <select name="categoria_id" id="produto-categoria" required></select></label>
+        <label class="campo"><span>Preço (R$)</span>
+          <input name="preco" type="number" min="0.01" step="0.01" required></label>
+        <label class="campo"><span>Validade</span>
+          <input name="data_validade" type="date" required></label>
+        <label class="campo"><span>Quantidade</span>
+          <input name="quantidade" type="number" min="0" step="1" required></label>
+        <label class="campo"><span>Estoque mínimo</span>
+          <input name="estoque_minimo" type="number" min="0" step="1" value="0" required></label>
+        <p class="erro-form campo--largo" id="erro-produto" role="alert" hidden></p>
+      </div>
+      <footer class="dialogo__rodape">
+        <button class="botao" value="cancelar" type="submit">Cancelar</button>
+        <button class="botao botao--primario" value="salvar" type="submit">Salvar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- ======================= DIÁLOGO: MOVIMENTAÇÃO ======================= -->
+  <dialog class="dialogo" id="dialogo-movimentacao" aria-labelledby="titulo-mov">
+    <form method="dialog" id="form-movimentacao" novalidate>
+      <header class="dialogo__topo">
+        <div>
+          <p class="sobretitulo">Movimentar estoque</p>
+          <h2 id="titulo-mov"></h2>
+        </div>
+        <button class="botao-icone" value="cancelar" type="submit" aria-label="Fechar">×</button>
+      </header>
+      <div class="dialogo__corpo">
+        <div class="segmentado" role="radiogroup" aria-label="Tipo">
+          <label><input type="radio" name="tipo" value="saida" checked><span>Saída (venda/perda)</span></label>
+          <label><input type="radio" name="tipo" value="entrada"><span>Entrada (recebimento)</span></label>
+        </div>
+        <div class="grade-form">
+          <label class="campo"><span>Quantidade</span>
+            <input name="quantidade" type="number" min="1" step="1" required></label>
+          <label class="campo"><span>Observação</span>
+            <input name="observacao" maxlength="200" placeholder="Opcional"></label>
+        </div>
+        <p class="erro-form" id="erro-mov" role="alert" hidden></p>
+        <h3 class="subtitulo">Últimas movimentações</h3>
+        <ul class="historico" id="historico-mov"></ul>
+      </div>
+      <footer class="dialogo__rodape">
+        <button class="botao" value="cancelar" type="submit">Fechar</button>
+        <button class="botao botao--primario" value="salvar" type="submit">Registrar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div class="avisos" id="avisos" aria-live="polite"></div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

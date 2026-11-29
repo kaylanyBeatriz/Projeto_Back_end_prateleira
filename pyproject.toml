@@ -1,0 +1,16 @@
+[project]
+name = "prateleira"
+version = "1.0.0"
+description = "Controle de produtos para mercados com foco em reduzir desperdício"
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+source = ["app"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
